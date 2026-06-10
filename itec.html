@@ -1,0 +1,391 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>iTec · Vocação & Carreira</title>
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --bg:#0f0f1a;--surface:#1a1a2e;--card:#16213e;
+  --accent:#7c3aed;--accent2:#a855f7;--gold:#f59e0b;
+  --green:#10b981;--red:#ef4444;--blue:#60a5fa;--pink:#f472b6;
+  --text:#e2e8f0;--muted:#94a3b8;--border:#2d3748;
+  --radius:12px;--shadow:0 4px 24px rgba(124,58,237,0.15)
+}
+body{font-family:'Segoe UI',system-ui,sans-serif;background:var(--bg);color:var(--text);min-height:100vh;overflow-x:hidden}
+header{background:linear-gradient(135deg,#1a1a2e,#16213e);border-bottom:1px solid var(--border);padding:12px 24px;display:flex;align-items:center;justify-content:space-between;position:sticky;top:0;z-index:100}
+.logo-area{display:flex;align-items:center;gap:12px}
+.logo-area img{height:42px;object-fit:contain}
+.logo-name span:first-child{font-size:1.1rem;font-weight:800;color:var(--accent2);display:block;line-height:1}
+.logo-name span:last-child{font-size:0.65rem;color:var(--muted);display:block;line-height:1.4}
+.hinfo{font-size:0.75rem;color:var(--muted);text-align:right;line-height:1.7}
+.hinfo strong{color:var(--accent2)}
+.prog-wrap{background:var(--surface);border-bottom:1px solid var(--border);padding:10px 20px;display:none}
+.phases-row{display:flex;gap:5px;margin-bottom:8px;flex-wrap:wrap}
+.ph{font-size:0.68rem;font-weight:700;padding:3px 9px;border-radius:20px}
+.ph1{background:rgba(96,165,250,.15);color:var(--blue);border:1px solid rgba(96,165,250,.3)}
+.ph2{background:rgba(16,185,129,.15);color:var(--green);border:1px solid rgba(16,185,129,.3)}
+.ph3{background:rgba(124,58,237,.15);color:var(--accent2);border:1px solid rgba(124,58,237,.3)}
+.ph4{background:rgba(245,158,11,.15);color:var(--gold);border:1px solid rgba(245,158,11,.3)}
+.steps-row{display:flex;gap:3px;overflow-x:auto;padding-bottom:3px}
+.pill{display:flex;align-items:center;gap:4px;padding:4px 9px;border-radius:20px;font-size:0.68rem;font-weight:600;white-space:nowrap;cursor:pointer;border:1.5px solid transparent;transition:all .2s}
+.pill.done{background:rgba(16,185,129,.15);border-color:var(--green);color:var(--green)}
+.pill.active{background:rgba(124,58,237,.2);border-color:var(--accent2);color:var(--accent2)}
+.pill.locked{background:rgba(45,55,72,.4);border-color:var(--border);color:var(--muted);cursor:not-allowed}
+.pill-dot{width:6px;height:6px;border-radius:50%;background:currentColor;flex-shrink:0}
+.prog-track{height:3px;background:var(--border);border-radius:99px;margin-top:6px}
+.prog-fill{height:100%;background:linear-gradient(90deg,var(--accent),var(--gold));border-radius:99px;transition:width .5s}
+main{max-width:900px;width:100%;margin:0 auto;padding:32px 20px 100px}
+#intro{display:flex;flex-direction:column;align-items:center;text-align:center;padding:50px 20px}
+.intro-logo img{height:68px;object-fit:contain;margin-bottom:20px}
+.intro-title{font-size:2.2rem;font-weight:900;background:linear-gradient(135deg,var(--accent2),var(--gold));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;margin-bottom:12px}
+.intro-sub{color:var(--muted);font-size:0.96rem;max-width:580px;line-height:1.75;margin-bottom:12px}
+.intro-note{font-size:0.83rem;color:var(--muted);max-width:540px;line-height:1.65;margin-bottom:26px;background:rgba(124,58,237,.08);border:1px solid rgba(124,58,237,.2);padding:13px 16px;border-radius:8px;text-align:left}
+.intro-note strong{color:var(--text)}
+.igrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(155px,1fr));gap:10px;width:100%;max-width:720px;margin-bottom:26px}
+.icard{background:var(--card);border:1px solid var(--border);border-radius:10px;padding:14px;text-align:left}
+.icard .num{font-size:1.3rem;font-weight:900;margin-bottom:4px}
+.icard h4{font-size:0.8rem;font-weight:700;margin-bottom:5px}
+.icard p{font-size:0.73rem;color:var(--muted);line-height:1.5}
+.intro-foot{margin-top:14px;font-size:0.78rem;color:var(--muted);line-height:1.7}
+.scard{background:var(--card);border:1px solid var(--border);border-radius:var(--radius);padding:28px;margin-bottom:18px;box-shadow:var(--shadow);animation:fadeUp .4s ease}
+@keyframes fadeUp{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:translateY(0)}}
+.sbadge{display:inline-flex;align-items:center;gap:6px;font-size:0.7rem;font-weight:700;padding:4px 12px;border-radius:20px;margin-bottom:11px;letter-spacing:.5px;text-transform:uppercase}
+.stitle{font-size:1.4rem;font-weight:800;margin-bottom:5px}
+.ssub{color:var(--muted);font-size:0.86rem;margin-bottom:14px;line-height:1.6}
+.sdesc{background:rgba(124,58,237,.07);border-left:3px solid var(--accent);padding:11px 15px;border-radius:0 8px 8px 0;font-size:0.84rem;color:var(--muted);margin-bottom:18px;line-height:1.75}
+.sdesc strong{color:var(--text)}
+.sdesc ul{margin-left:15px;margin-top:5px}
+.sdesc li{margin-bottom:3px}
+.tips-box{background:rgba(245,158,11,.06);border:1px solid rgba(245,158,11,.22);border-radius:10px;padding:13px 15px;margin-bottom:18px}
+.tips-box h4{font-size:0.77rem;font-weight:700;color:var(--gold);margin-bottom:8px}
+.tip{font-size:0.79rem;color:var(--muted);padding:3px 0;line-height:1.5}
+.tip::before{content:"→ ";color:var(--gold)}
+.fgroup{margin-bottom:15px}
+label.flabel{display:block;font-size:0.81rem;font-weight:600;color:var(--accent2);margin-bottom:6px}
+.fhint{font-size:0.76rem;color:var(--muted);margin-bottom:6px;line-height:1.5;font-style:italic}
+textarea,input[type=text]{width:100%;background:var(--surface);border:1.5px solid var(--border);border-radius:8px;color:var(--text);font-size:0.89rem;font-family:inherit;padding:10px 12px;transition:border-color .2s,box-shadow .2s;resize:vertical;line-height:1.6}
+textarea{min-height:82px}
+textarea:focus,input:focus{outline:none;border-color:var(--accent);box-shadow:0 0 0 3px rgba(124,58,237,.12)}
+.ccount{font-size:0.7rem;color:var(--muted);text-align:right;margin-top:2px}
+.tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
+.tag{padding:5px 12px;border-radius:20px;font-size:0.76rem;font-weight:600;border:1.5px solid var(--border);color:var(--muted);cursor:pointer;transition:all .18s;user-select:none}
+.tag:hover{border-color:var(--accent);color:var(--accent2)}
+.tag.sel{border-color:var(--accent);background:rgba(124,58,237,.15);color:var(--accent2)}
+.btn{display:inline-flex;align-items:center;gap:7px;padding:11px 22px;border-radius:8px;font-size:0.9rem;font-weight:600;cursor:pointer;border:none;transition:all .2s;font-family:inherit}
+.btn-primary{background:linear-gradient(135deg,var(--accent),var(--accent2));color:#fff;box-shadow:0 4px 14px rgba(124,58,237,.3)}
+.btn-primary:hover{transform:translateY(-1px);box-shadow:0 6px 20px rgba(124,58,237,.4)}
+.btn-secondary{background:transparent;color:var(--muted);border:1.5px solid var(--border)}
+.btn-secondary:hover{border-color:var(--accent);color:var(--accent2)}
+.btn-gold{background:linear-gradient(135deg,#f59e0b,#d97706);color:#0f0f1a;font-weight:700}
+.btn-gold:hover{transform:translateY(-1px);box-shadow:0 6px 20px rgba(245,158,11,.4)}
+.btn-green{background:linear-gradient(135deg,var(--green),#059669);color:#fff}
+.btn-green:hover{transform:translateY(-1px)}
+.btn-row{display:flex;gap:10px;margin-top:20px;flex-wrap:wrap;align-items:center}
+.thinking{display:none;align-items:center;gap:10px;color:var(--muted);font-size:0.85rem;margin-top:12px}
+.thinking.on{display:flex}
+.spinner{width:17px;height:17px;border:2px solid var(--border);border-top-color:var(--accent2);border-radius:50%;animation:spin .8s linear infinite;flex-shrink:0}
+@keyframes spin{to{transform:rotate(360deg)}}
+.ai-out{background:var(--surface);border:1px solid var(--accent);border-radius:10px;padding:16px 20px;margin-top:13px;line-height:1.8;font-size:0.86rem;display:none}
+.ai-out.on{display:block;animation:fadeUp .4s ease}
+.ai-out-head{display:flex;align-items:center;gap:7px;font-weight:700;color:var(--accent2);margin-bottom:8px;font-size:0.79rem}
+.alert{padding:10px 14px;border-radius:8px;font-size:0.82rem;margin-bottom:12px;display:none}
+.alert.err{background:rgba(239,68,68,.1);border:1px solid var(--red);color:#fca5a5;display:block}
+.final-wrap{border:2px solid var(--gold);border-radius:var(--radius);padding:28px;background:rgba(245,158,11,.03);margin-top:18px}
+.final-wrap h2{color:var(--gold);font-size:1.35rem;margin-bottom:4px}
+.final-sub{color:var(--muted);font-size:0.85rem;margin-bottom:20px}
+.sblock{background:var(--surface);border:1px solid var(--border);border-radius:10px;padding:18px;margin-bottom:13px}
+.sblock h3{font-size:0.95rem;font-weight:700;color:var(--accent2);margin-bottom:10px;display:flex;align-items:center;gap:7px}
+.sblock p,.sblock li{font-size:0.85rem;color:var(--muted);line-height:1.75}
+.sblock ul{margin-left:16px}
+.hbox{background:rgba(245,158,11,.07);border:1px solid rgba(245,158,11,.28);border-radius:8px;padding:12px;margin-top:10px}
+.hbox p{color:var(--text)!important;font-size:0.87rem!important}
+.divider{display:flex;align-items:center;gap:12px;margin:20px 0;color:var(--muted);font-size:0.75rem;font-weight:700;text-transform:uppercase;letter-spacing:1px}
+.divider::before,.divider::after{content:'';flex:1;height:1px;background:var(--border)}
+.export-bar{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px;padding-top:16px;border-top:1px solid var(--border)}
+@media(max-width:600px){.scard{padding:16px}.stitle{font-size:1.1rem}main{padding:16px 12px 80px}.intro-title{font-size:1.55rem}.hinfo{display:none}}
+@media print{header,.prog-wrap,.btn-row,.export-bar,#intro{display:none!important}.scard{box-shadow:none;border:1px solid #ccc}body{background:#fff;color:#000}.final-wrap{border:2px solid #888}}
+::-webkit-scrollbar{width:6px}::-webkit-scrollbar-track{background:var(--bg)}::-webkit-scrollbar-thumb{background:var(--border);border-radius:3px}
+</style>
+</head>
+<body>
+<header>
+  <div class="logo-area">
+    <img src="itec_branco.jpeg" alt="iTec"
+      onerror="this.style.display='none';document.getElementById('lf').style.display='flex'"/>
+    <div id="lf" style="display:none;width:36px;height:36px;background:linear-gradient(135deg,#7c3aed,#a855f7);border-radius:8px;align-items:center;justify-content:center;font-size:1rem">💎</div>
+    <div class="logo-name">
+      <span>iTec</span>
+      <span>Instituto Tecnológico Educacional Chokmah</span>
+    </div>
+  </div>
+  <div class="hinfo">
+    <strong>Design Thinking Generativo · Duplo Diamante</strong><br>
+    15 Prompts · Alexssandro B. Teles
+  </div>
+</header>
+
+<div class="prog-wrap" id="prog-wrap">
+  <div class="phases-row">
+    <span class="ph ph1">🔍 1º Diamante #1–4</span>
+    <span class="ph ph2">💡 2º Diamante #5–9</span>
+    <span class="ph ph3">⚙️ Gestão #10–13</span>
+    <span class="ph ph4">🎤 Saída #14–15</span>
+  </div>
+  <div class="steps-row" id="steps-row"></div>
+  <div class="prog-track"><div class="prog-fill" id="prog-fill" style="width:0%"></div></div>
+</div>
+
+<main>
+<div id="intro">
+  <div class="intro-logo">
+    <img src="itec_branco.jpeg" alt="iTec" onerror="this.style.display='none'"/>
+  </div>
+  <h1 class="intro-title">Vocação & Carreira</h1>
+  <p class="intro-sub">
+    Uma jornada completa de <strong style="color:var(--accent2)">15 prompts</strong> de
+    <strong style="color:var(--gold)">Design Thinking Generativo (Duplo Diamante)</strong>
+    aplicada à sua vida profissional: empreendedorismo, profissão, transição de carreira,
+    escolhas acadêmicas e projetos de Motor 2.
+  </p>
+  <div class="intro-note">
+    <strong>📌 Como usar:</strong> Responda os 15 prompts com calma, em casa, no seu próprio ritmo.
+    Ao final clique em <em>Gerar Projeto Final</em>, salve o PDF e traga para a aula ou mentoria iTec
+    — vamos discutir juntos o que você descobriu e traçar os próximos passos.<br><br>
+    <strong>⏱ Tempo estimado:</strong> 2 horas (pode ser feito em mais de uma sessão).
+  </div>
+  <div class="igrid">
+    <div class="icard">
+      <div class="num" style="color:var(--blue)">1–4</div>
+      <h4 style="color:var(--blue)">🔍 1º Diamante</h4>
+      <p>Cynefin, Empatia, 5 Porquês e SWOT</p>
+    </div>
+    <div class="icard">
+      <div class="num" style="color:var(--green)">5–9</div>
+      <h4 style="color:var(--green)">💡 2º Diamante</h4>
+      <p>SCAMPER, Crazy Eights, Eisenhower, 5W2H e Lean Canvas</p>
+    </div>
+    <div class="icard">
+      <div class="num" style="color:var(--accent2)">10–13</div>
+      <h4 style="color:var(--accent2)">⚙️ Gestão</h4>
+      <p>OKRs, Seis Chapéus, Governança e ADKAR</p>
+    </div>
+    <div class="icard">
+      <div class="num" style="color:var(--gold)">14–15</div>
+      <h4 style="color:var(--gold)">🎤 Saída</h4>
+      <p>Pitch de 3–5 min e Bússola Tech</p>
+    </div>
+  </div>
+  <button class="btn btn-primary" onclick="startApp()" style="font-size:1rem;padding:14px 36px">
+    ✨ Iniciar Jornada
+  </button>
+  <p class="intro-foot">
+    📄 Baseado no Caderno de Prompts · LAB IA – Cidade Conference 2026<br>
+    <span style="color:var(--accent2)">iTec – Instituto Tecnológico Educacional Chokmah</span>
+  </p>
+</div>
+<div id="stages" style="display:none"></div>
+<div id="final-project" style="display:none"></div>
+</main>
+
+<script>
+const ST={cur:0,done:[],data:{}};
+const STAGES=[
+{id:1,icon:'🔍',fw:'CYNEFIN',phase:'1º Diamante · Descobrir',pc:'#60a5fa',
+title:'CYNEFIN – Defina o Desafio',
+sub:'Defina seu desafio com rigor, sem propor soluções.',
+desc:`<strong>Objetivo:</strong> Reescreva seu desafio profissional usando o framework CYNEFIN de modo explicitamente problemático — descrevendo tensões, dúvidas e o que ainda é incerto. Não proponha soluções.<br><br><strong>Ao final:</strong><ul><li>Descreva o desafio em tom problemático</li><li>Classifique no domínio CYNEFIN correto</li><li>Identifique quais partes podem migrar de domínio</li><li>Liste as principais incertezas e perguntas em aberto</li></ul>`,
+tips:['O que exatamente te impede de resolver isso hoje?','Quais seriam as perdas reais se você não agir nos próximos 6 meses?','Existe alguém que já passou por situação similar?','A decisão é reversível ou irreversível?','Qual parte deste desafio gera mais ansiedade?'],
+fields:[
+{id:'challenge',label:'Descreva seu desafio profissional',type:'ta',min:80,hint:'Pode ser: decisão de carreira, ideia de negócio (Motor 2), transição de área, escolha acadêmica ou problema no trabalho.',ph:'Ex: Estou em dúvida entre pedir demissão para empreender ou buscar promoção. Tenho 35 anos, 10 anos na empresa, sinto estagnação mas tenho dependentes financeiros...'},
+{id:'tensions',label:'Quais são as principais tensões, conflitos e riscos?',type:'ta',min:40,ph:'Ex: Tensão entre segurança financeira e realização pessoal. Risco de perder estabilidade...'},
+{id:'uncertain',label:'O que ainda é incerto, ambíguo ou desconhecido?',type:'ta',min:30,ph:'Ex: Não sei se o mercado absorve minha ideia. Não sei se tenho perfil empreendedor...'},
+{id:'domain',label:'Domínio CYNEFIN principal',type:'tags',opts:['Claro (solução conhecida)','Complicado (precisa de especialista)','Complexo (exige experimentação)','Caótico (crise — age primeiro)']},
+{id:'domain_why',label:'Justifique o domínio e quais partes podem migrar',type:'ta',min:30,ph:'Ex: É Complexo porque não há resposta certa conhecida. Pode migrar para Complicado se eu contratar um mentor...'}
+]},
+{id:2,icon:'❤️',fw:'Mapa de Empatia',phase:'1º Diamante · Descobrir',pc:'#60a5fa',
+title:'Mapa de Empatia',
+sub:'Mapeie quem é impactado pelo desafio — inclusive você.',
+desc:`<strong>Objetivo:</strong> Criar Mapa de Empatia para 2 a 4 personas impactadas, descrevendo percepções, emoções e contexto. Evite propor soluções.<br><br><strong>Para cada persona:</strong><ul><li>Pensa e sente · Vê · Ouve · Fala e faz</li><li>Dores e Ganhos esperados</li></ul>`,
+tips:['Se alguém de fora observasse sua situação por uma semana, o que diria?','Quem mais sofre com o status quo além de você?','O que as pessoas mais próximas esperam de você?'],
+fields:[
+{id:'p1name',label:'Persona 1 — Nome fictício e papel',type:'ta',min:10,ph:'Ex: Carlos – Profissional em transição (Eu mesmo)'},
+{id:'p1pensa',label:'Persona 1 · Pensa e sente',type:'ta',min:30,ph:'Medos, esperanças, conflitos internos...'},
+{id:'p1ve',label:'Persona 1 · Vê',type:'ta',min:20,ph:'Ambiente ao redor, referências, exemplos...'},
+{id:'p1ouve',label:'Persona 1 · Ouve',type:'ta',min:20,ph:'Conselhos que recebe, críticas, expectativas...'},
+{id:'p1faz',label:'Persona 1 · Fala e faz',type:'ta',min:20,ph:'Comportamentos atuais, ações do dia a dia...'},
+{id:'p1dores',label:'Persona 1 · Dores',type:'ta',min:20,ph:'Frustrações, medos, obstáculos concretos...'},
+{id:'p1ganhos',label:'Persona 1 · Ganhos esperados',type:'ta',min:20,ph:'O que quer alcançar, conquistas desejadas...'},
+{id:'p2name',label:'Persona 2 — Nome fictício e papel',type:'ta',min:10,ph:'Ex: Ana – Cônjuge / Familiar direto'},
+{id:'p2resumo',label:'Persona 2 · Resumo (pensa/sente, dores e ganhos)',type:'ta',min:40,ph:'Ex: Ana pensa que estabilidade é prioridade. Dor: medo da incerteza. Ganho: ver o cônjuge mais realizado...'},
+{id:'p_principal',label:'Persona principal — Qual é e por quê?',type:'ta',min:20,ph:'Ex: Carlos — porque toda decisão parte do meu desejo de mudança...'},
+{id:'impacto',label:'Impacto do desafio',type:'tags',opts:['Baixo','Médio','Alto']},
+{id:'horizonte',label:'Horizonte de tempo',type:'tags',opts:['Curto prazo (< 6 meses)','Médio prazo (6–18 meses)','Longo prazo (> 18 meses)']}
+]},
+{id:3,icon:'🎯',fw:'5 Porquês',phase:'1º Diamante · Definir',pc:'#f472b6',
+title:'5 Porquês – Causa Raiz',
+sub:'Encadeie os porquês do sintoma até a causa raiz real.',
+desc:`<strong>Objetivo:</strong> Análise de causa raiz encadeando "por que isso acontece?" cinco vezes, classificando cada nível como Sintoma, Desculpa, Causa aparente, Quase raiz ou Causa raiz.`,
+fields:[
+{id:'prob',label:'Problema principal em uma frase clara',type:'ta',min:20,ph:'Ex: Não consigo decidir se devo empreender ou continuar no emprego atual.'},
+{id:'w1',label:'1º Por quê? → Sintoma',type:'ta',min:15,ph:'Ex: Porque não tenho clareza sobre o que quero profissionalmente.'},
+{id:'w1c',label:'Classificação do 1º nível',type:'tags',opts:['Sintoma','Desculpa','Causa aparente','Quase raiz','Causa raiz']},
+{id:'w2',label:'2º Por quê? → Causa aparente',type:'ta',min:15,ph:'Ex: Porque nunca parei para refletir sobre meus valores e propósito.'},
+{id:'w2c',label:'Classificação do 2º nível',type:'tags',opts:['Sintoma','Desculpa','Causa aparente','Quase raiz','Causa raiz']},
+{id:'w3',label:'3º Por quê? → Causa intermediária',type:'ta',min:15,ph:'Ex: Porque a rotina intensa não me deixa espaço para reflexão.'},
+{id:'w3c',label:'Classificação do 3º nível',type:'tags',opts:['Sintoma','Desculpa','Causa aparente','Quase raiz','Causa raiz']},
+{id:'w4',label:'4º Por quê? → Quase raiz',type:'ta',min:15,ph:'Ex: Porque priorizei sempre o urgente em detrimento do importante.'},
+{id:'w4c',label:'Classificação do 4º nível',type:'tags',opts:['Sintoma','Desculpa','Causa aparente','Quase raiz','Causa raiz']},
+{id:'w5',label:'5º Por quê? → Causa raiz',type:'ta',min:15,ph:'Ex: Porque tenho medo de confrontar o que realmente desejo e não conseguir alcançar.'},
+{id:'rootImpact',label:'Qual causa, se resolvida, traria maior impacto prático?',type:'ta',min:20,ph:'Ex: O 5º porquê — resolver o medo desbloquearia todas as demais decisões.'}
+]},
+{id:4,icon:'📊',fw:'SWOT',phase:'1º Diamante · Definir',pc:'#f472b6',
+title:'SWOT – Radiografia',
+sub:'Diagnóstico interno (você hoje) e externo (mercado e contexto).',
+desc:`<strong>Objetivo:</strong> Análise SWOT mantendo tudo no campo diagnóstico, sem soluções. Feche conectando a SWOT à causa raiz dos 5 Porquês.<br><br><strong>Forças e Fraquezas:</strong> fatores internos · <strong>Oportunidades e Ameaças:</strong> fatores externos`,
+fields:[
+{id:'strengths',label:'💪 FORÇAS (internas)',type:'ta',min:50,ph:'Ex: 10 anos em gestão, MBA, rede de 500+ contatos, boa comunicação, disciplina...'},
+{id:'weaknesses',label:'⚠️ FRAQUEZAS (internas)',type:'ta',min:50,ph:'Ex: Dificuldade em vender, baixa reserva financeira, procrastinação...'},
+{id:'opps',label:'🌟 OPORTUNIDADES (externas)',type:'ta',min:50,ph:'Ex: Crescimento de consultoria independente, IA reduzindo custos, mercado de cursos online...'},
+{id:'threats',label:'⚡ AMEAÇAS (externas)',type:'ta',min:50,ph:'Ex: Instabilidade econômica, automação de funções, concorrência crescente...'},
+{id:'swot_root',label:'Conexão com a causa raiz — parágrafo de síntese',type:'ta',min:50,ph:'Ex: Minhas forças em gestão são ativo real, mas a fraqueza em vendas e o medo (causa raiz) se ampliam diante da ameaça de instabilidade...'}
+]},
+{id:5,icon:'💡',fw:'SCAMPER',phase:'2º Diamante · Desenvolver',pc:'#34d399',
+title:'SCAMPER – Reflexão Transformacional',
+sub:'Ao menos uma ideia por letra — nível conceitual, sem plano de ação.',
+desc:`<strong>Objetivo:</strong> Gerar ideias para transformar trabalho, modelo de atuação, oferta, rotina e uso de IA com base no desafio, SWOT e causa raiz.<br><br><strong>SCAMPER:</strong> Substituir · Combinar · Adaptar · Modificar · Pôr em outros usos · Eliminar · Reorganizar<br><br>Destaque as 3 ideias com maior potencial ao final.`,
+fields:[
+{id:'sc_s',label:'🔄 S — Substituir',type:'ta',min:30,ph:'Ideia 1: Substituir reuniões presenciais por consultoria online\nIdeia 2: Trocar modelo CLT por PJ com contratos mensais'},
+{id:'sc_c',label:'🔗 C — Combinar',type:'ta',min:25,ph:'Ideia 1: Combinar gestão com criação de conteúdo digital\nIdeia 2: Combinar consultoria com treinamentos online'},
+{id:'sc_a',label:'🌀 A — Adaptar',type:'ta',min:25,ph:'Ideia 1: Adaptar modelo de assinatura para consultoria mensal\nIdeia 2: Adaptar metodologia ágil para gestão pessoal'},
+{id:'sc_m',label:'📐 M — Modificar',type:'ta',min:25,ph:'Ideia 1: Reduzir variedade de serviços, ampliar foco no nicho\nIdeia 2: Ampliar presença digital com conteúdo semanal'},
+{id:'sc_p',label:'♻️ P — Pôr em outros usos',type:'ta',min:25,ph:'Ideia 1: Usar rede de ex-colegas como canal de vendas\nIdeia 2: Monetizar conhecimento interno como curso'},
+{id:'sc_e',label:'🗑️ E — Eliminar',type:'ta',min:25,ph:'Ideia 1: Eliminar projetos de baixo retorno\nIdeia 2: Parar de aceitar clientes fora do nicho'},
+{id:'sc_r',label:'🔀 R — Reorganizar',type:'ta',min:25,ph:'Ideia 1: Vender antes de produzir\nIdeia 2: Criar conteúdo antes de lançar produto'},
+{id:'sc_top3',label:'🏆 Top 3 ideias de maior potencial — cite e justifique',type:'ta',min:50,ph:'1. [Ideia] — impacto, alinhamento com causa raiz, viabilidade\n2. [Ideia] — justificativa\n3. [Ideia] — justificativa'}
+]},
+{id:6,icon:'🎲',fw:'Crazy Eights',phase:'2º Diamante · Desenvolver',pc:'#34d399',
+title:'Crazy Eights – 8 Caminhos',
+sub:'Gere 8 caminhos distintos em ordem de facilidade — não escolha o final ainda.',
+desc:`<strong>Objetivo:</strong> Gerar 8 caminhos possíveis usando tudo construído até aqui. Para cada caminho: nome curto, descrição, nota de facilidade (0–10), nota de impacto (0–10) e justificativa.`,
+fields:[
+{id:'p1',label:'Caminho 1 — Nome · Descrição · Facilidade/10 · Impacto/10 · Justificativa',type:'ta',min:40,ph:'Nome: Motor 2 – Projeto Paralelo\nDescrição: Manter emprego e criar consultoria paralela\nFacilidade: 8/10 · Impacto: 8/10\nJustificativa: Menor risco, permite validar sem abrir mão da renda...'},
+{id:'p2',label:'Caminho 2',type:'ta',min:30,ph:'Nome: Conteúdo Digital\nDescrição: Criar canal/blog sobre minha área\nFacilidade: 8/10 · Impacto: 6/10'},
+{id:'p3',label:'Caminho 3',type:'ta',min:30,ph:'Nome: Migração Interna\nDescrição: Buscar nova área ou promoção na empresa atual\nFacilidade: 7/10 · Impacto: 6/10'},
+{id:'p4',label:'Caminho 4',type:'ta',min:30,ph:'Nome: Especialização\nDescrição: Fazer pós/MBA em área de transição\nFacilidade: 7/10 · Impacto: 7/10'},
+{id:'p5',label:'Caminho 5',type:'ta',min:30,ph:'Nome: Consultoria Independente\nDescrição: Sair e atuar como consultor PJ full-time\nFacilidade: 6/10 · Impacto: 9/10'},
+{id:'p6',label:'Caminho 6',type:'ta',min:30,ph:'Nome: Empresa Menor\nDescrição: Migrar para empresa com mais autonomia\nFacilidade: 5/10 · Impacto: 7/10'},
+{id:'p7',label:'Caminho 7',type:'ta',min:30,ph:'Nome: Sociedade\nDescrição: Unir-me a sócio complementar\nFacilidade: 5/10 · Impacto: 8/10'},
+{id:'p8',label:'Caminho 8 (mais difícil)',type:'ta',min:30,ph:'Nome: Sabbatical\nDescrição: Tirar 3 meses para clarear visão\nFacilidade: 3/10 · Impacto: 8/10'}
+]},
+{id:7,icon:'🚀',fw:'Eisenhower',phase:'2º Diamante · Entregar',pc:'#f59e0b',
+title:'Matriz Eisenhower – Priorizar',
+sub:'Organize os 8 caminhos nos 4 quadrantes.',
+desc:`<strong>Objetivo:</strong> Classificar cada caminho em DO, DECIDE, DELEGATE ou DELETE considerando urgência, importância, esforço e dependência de terceiros. Ao final indique o caminho ou combinação mais promissora.`,
+fields:[
+{id:'eis_do',label:'🔴 DO — Urgente E Importante',type:'ta',min:30,ph:'Caminho X — urgência, importância, timing de oportunidade...'},
+{id:'eis_dec',label:'🟡 DECIDE — Importante, não urgente',type:'ta',min:30,ph:'Caminho Y — alto impacto mas sem urgência imediata...'},
+{id:'eis_del',label:'🟢 DELEGATE — Urgente, menos importante',type:'ta',min:15,ph:'Caminho Z — urgente mas posso delegar ou automatizar...'},
+{id:'eis_det',label:'⚫ DELETE — Nem urgente, nem importante',type:'ta',min:10,ph:'Caminho W — não se alinha com a causa raiz agora...'},
+{id:'eis_chosen',label:'⭐ Caminho(s) mais promissor(es) — descreva e justifique',type:'ta',min:50,ph:'Ex: Combinação 1+2 — Motor 2 com presença digital, mantendo emprego por 6 meses com meta de 30% do salário antes de sair...'}
+]},
+{id:8,icon:'📋',fw:'5W2H',phase:'2º Diamante · Entregar',pc:'#f59e0b',
+title:'5W2H – Plano de Ação',
+sub:'Desdobre o caminho escolhido em plano concreto e rastreável.',
+desc:`<strong>Objetivo:</strong> Plano de ação 5W2H para o caminho escolhido no Prompt #7. Destaque o <strong>primeiro passo desta semana.</strong>`,
+fields:[
+{id:'w_what',label:'📌 WHAT — O que exatamente vai fazer?',type:'ta',min:30,ph:'Ex: Criar oferta de consultoria para PMEs e fechar 3 primeiros clientes em 90 dias.'},
+{id:'w_why',label:'🎯 WHY — Por que resolve sua causa raiz?',type:'ta',min:25,ph:'Ex: Porque testo minha capacidade empreendedora com risco controlado, mantendo renda estável.'},
+{id:'w_where',label:'📍 WHERE — Onde vai acontecer?',type:'ta',min:20,ph:'Ex: LinkedIn para prospecção, videochamadas para consultoria, escritório em casa.'},
+{id:'w_when',label:'📅 WHEN — Cronograma e marcos',type:'ta',min:40,ph:'Semana 1: Definir nicho\nMês 1: 5 conversas exploratórias\nMês 2: Fechar 1º cliente\nMês 6: Avaliar transição'},
+{id:'w_who',label:'👤 WHO — Quem está envolvido e apoia?',type:'ta',min:20,ph:'Ex: Sou o executor. Cônjuge apoia. Tenho mentor no setor.'},
+{id:'w_how',label:'⚙️ HOW — Primeiros 3 passos desta semana',type:'ta',min:40,ph:'1. Listar 20 potenciais clientes no LinkedIn\n2. Escrever proposta de valor em 3 frases\n3. Agendar 2 conversas exploratórias até sexta'},
+{id:'w_howmuch',label:'💰 HOW MUCH — Investimento e meta financeira',type:'ta',min:20,ph:'Ex: Investimento: R$500. Meta: R$3.000/mês em 6 meses.'}
+]},
+{id:9,icon:'🗺️',fw:'Lean Canvas',phase:'2º Diamante · Entregar',pc:'#f59e0b',
+title:'Lean Canvas – Uma Página',
+sub:'Estruture sua ideia como modelo de negócio ou projeto.',
+desc:`<strong>Objetivo:</strong> Organizar no formato Lean Canvas, pronto para apresentar como one-pager.<br><br><strong>9 blocos:</strong> Problema · Segmentos · Proposta única · Solução · Métricas · Canais · Custos · Receitas · Vantagem diferencial`,
+fields:[
+{id:'lc1',label:'1. PROBLEMA — Os 3 principais que você resolve',type:'ta',min:30,ph:'1. PMEs sem acesso a gestão profissional\n2. Consultoria tradicional cara e lenta\n3. Donos não sabem por onde começar'},
+{id:'lc2',label:'2. SEGMENTOS DE CLIENTES',type:'ta',min:20,ph:'PMEs de 5–50 funcionários, proprietários em crescimento, startups early-stage...'},
+{id:'lc3',label:'3. PROPOSTA DE VALOR ÚNICA',type:'ta',min:20,ph:'Ex: Consultoria de gestão acessível para PMEs com resultados em 90 dias.'},
+{id:'lc4',label:'4. SOLUÇÃO — 3 formas principais',type:'ta',min:30,ph:'1. Diagnóstico inicial gratuito de 30 min\n2. Plano mensal personalizado\n3. Acompanhamento semanal remoto'},
+{id:'lc5',label:'5. MÉTRICAS-CHAVE',type:'ta',min:20,ph:'Clientes ativos, NPS, receita mensal, taxa de renovação...'},
+{id:'lc6',label:'6. CANAIS',type:'ta',min:20,ph:'LinkedIn, indicações, conteúdo orgânico, parcerias com contadores...'},
+{id:'lc7',label:'7. ESTRUTURA DE CUSTOS',type:'ta',min:20,ph:'Ferramentas R$200/mês, tempo próprio 40h/mês, marketing R$300/mês...'},
+{id:'lc8',label:'8. FONTES DE RECEITA',type:'ta',min:20,ph:'Pacote mensal R$1.500/cliente. Meta: 5 clientes = R$7.500/mês.'},
+{id:'lc9',label:'9. VANTAGEM DIFERENCIAL',type:'ta',min:20,ph:'10 anos de experiência + metodologia própria + rede de 500+ decisores...'}
+]},
+{id:10,icon:'📈',fw:'OKRs & KPIs',phase:'Gestão',pc:'#a855f7',
+title:'OKRs & KPIs – Metas',
+sub:'Do Lean Canvas para resultados mensuráveis com número e prazo.',
+desc:`<strong>Objetivo:</strong> Definir OKRs e KPIs realistas.<br><ul><li><strong>O:</strong> declaração inspiradora</li><li><strong>KRs:</strong> 3–4 resultados mensuráveis com número e prazo</li><li><strong>KPIs:</strong> 3–5 indicadores de acompanhamento</li></ul>`,
+fields:[
+{id:'okr_o',label:'🎯 OBJETIVO',type:'ta',min:20,ph:'Ex: Tornar-me referência em consultoria de gestão para PMEs nos próximos 12 meses.'},
+{id:'okr_kr1',label:'📊 KEY RESULT 1',type:'ta',min:15,ph:'Ex: Alcançar R$7.500/mês até dezembro de 2026.'},
+{id:'okr_kr2',label:'📊 KEY RESULT 2',type:'ta',min:15,ph:'Ex: Ter 5 clientes ativos com NPS acima de 8 até setembro de 2026.'},
+{id:'okr_kr3',label:'📊 KEY RESULT 3',type:'ta',min:15,ph:'Ex: Publicar 2 conteúdos/semana e atingir 1.000 seguidores até outubro.'},
+{id:'okr_kr4',label:'📊 KEY RESULT 4 (opcional)',type:'ta',min:5,ph:'Ex: Fechar 1 parceria estratégica até agosto.'},
+{id:'kpis',label:'📉 KPIs — 3–5 indicadores com meta e frequência',type:'ta',min:50,ph:'• Reuniões/semana (meta: 3)\n• Taxa conversão (meta: 30%)\n• Receita recorrente (meta: +R$1.500/mês)\n• NPS (meta: > 8)\n• Horas faturáveis/semana (meta: 15h)'}
+]},
+{id:11,icon:'🎩',fw:'Seis Chapéus',phase:'Gestão',pc:'#a855f7',
+title:'Seis Chapéus – Sabatina',
+sub:'3 perguntas e respostas para cada chapéu — 18 no total.',
+desc:`<strong>Objetivo:</strong> Analisar a ideia por 6 ângulos e preparar respostas para defender diante de investidor, chefe ou banca.<br><br><strong>Chapéus:</strong> ⬜ Branco (fatos) · 🔴 Vermelho (emoção) · ⬛ Preto (riscos) · 🟡 Amarelo (benefícios) · 🟢 Verde (criatividade) · 🔵 Azul (processo)`,
+fields:[
+{id:'hat_w',label:'⬜ BRANCO — 3 perguntas de fatos + respostas',type:'ta',min:60,ph:'P1: Qual o tamanho do mercado? R: ...\nP2: Que dados provam demanda? R: ...\nP3: Qual sua taxa de sucesso anterior? R: ...'},
+{id:'hat_r',label:'🔴 VERMELHO — 3 perguntas de emoção + respostas',type:'ta',min:50,ph:'P1: O que te motiva de verdade? R: ...\nP2: Que emoção sente ao pensar em falhar? R: ...\nP3: Sua família apoia? R: ...'},
+{id:'hat_b',label:'⬛ PRETO — 3 perguntas de riscos + respostas',type:'ta',min:60,ph:'P1: O que pode dar completamente errado? R: ...\nP2: Pontos fracos do modelo? R: ...\nP3: Como lida se não vier cliente no 1º mês? R: ...'},
+{id:'hat_y',label:'🟡 AMARELO — 3 perguntas de benefícios + respostas',type:'ta',min:50,ph:'P1: Melhor cenário possível? R: ...\nP2: Por que você é a pessoa certa? R: ...\nP3: Valor real entregue ao cliente? R: ...'},
+{id:'hat_g',label:'🟢 VERDE — 3 perguntas de criatividade + respostas',type:'ta',min:50,ph:'P1: Como escalar? R: ...\nP2: Variação do modelo que funcionaria melhor? R: ...\nP3: Como a IA turbina sua oferta? R: ...'},
+{id:'hat_bl',label:'🔵 AZUL — 3 perguntas de processo + respostas',type:'ta',min:50,ph:'P1: Próximo passo lógico? R: ...\nP2: Como medir se está funcionando? R: ...\nP3: Quem envolver agora? R: ...'}
+]},
+{id:12,icon:'🛡️',fw:'Canvas de Governança',phase:'Gestão',pc:'#a855f7',
+title:'Canvas de Governança',
+sub:'Ética, reputação e dados — checklist antes de avançar.',
+desc:`<strong>Objetivo:</strong> Canvas de Governança com 6 dimensões. Para cada uma: análise e recomendação. Ao final: classifique o risco e liste as travas.<br><br><strong>Dimensões:</strong> Ética · Segurança · Responsabilidade · Privacidade (LGPD) · Transparência · Confidencialidade`,
+fields:[
+{id:'gov_etica',label:'⚖️ ÉTICA',type:'ta',min:30,ph:'Análise: Minha oferta promete o que entrega? Conflitos de interesse?\nRecomendação: ...'},
+{id:'gov_sec',label:'🔒 SEGURANÇA',type:'ta',min:25,ph:'Análise: Senhas fortes, 2FA, contratos claros, backup.\nRecomendação: ...'},
+{id:'gov_resp',label:'🤝 RESPONSABILIDADE',type:'ta',min:25,ph:'Análise: Diagnóstico final sempre é meu. IA gera rascunhos, reviso tudo.\nRecomendação: ...'},
+{id:'gov_priv',label:'🔐 PRIVACIDADE (LGPD)',type:'ta',min:25,ph:'Análise: Coletar apenas o necessário. Não compartilhar sem consentimento.\nRecomendação: ...'},
+{id:'gov_transp',label:'👁️ TRANSPARÊNCIA',type:'ta',min:20,ph:'Análise: Transparente sobre uso de IA. Julgamento final humano.\nRecomendação: ...'},
+{id:'gov_conf',label:'🤫 CONFIDENCIALIDADE',type:'ta',min:20,ph:'Análise: NDA em todos os contratos. Metodologia protegida.\nRecomendação: ...'},
+{id:'gov_risk',label:'📊 Risco geral e travas necessárias',type:'ta',min:20,ph:'Risco: Médio. Travas: NDA, política de privacidade, revisão humana de outputs de IA.'}
+]},
+{id:13,icon:'🔄',fw:'ADKAR',phase:'Gestão',pc:'#a855f7',
+title:'ADKAR – Gerir a Mudança',
+sub:'Para você mesmo e para convencer apoiadores.',
+desc:`<strong>Objetivo:</strong> Abordagem ADKAR para conduzir essa mudança — para você e para convencer apoiadores.<br><br><strong>5 elementos + ação concreta para cada:</strong><ul><li>A – Awareness · D – Desire · K – Knowledge · A – Ability · R – Reinforcement</li></ul>`,
+fields:[
+{id:'adkar_a',label:'💡 AWARENESS — Por que mudar agora? Custo de não mudar?',type:'ta',min:30,ph:'Por que agora: O mercado está mudando e a janela é agora.\nCusto de não mudar: Mais 5 anos insatisfeito.\nAção: Escrever o custo real e compartilhar com alguém de confiança.'},
+{id:'adkar_d',label:'❤️ DESIRE — O que motiva? Como lidar com o medo?',type:'ta',min:30,ph:'Motivação: Liberdade, impacto, propósito.\nMedo: Não ter clientes no início.\nComo lidar: Criar reserva de 6 meses.\nAção: ...'},
+{id:'adkar_k',label:'📚 KNOWLEDGE — O que preciso aprender? Quais lacunas?',type:'ta',min:30,ph:'Preciso aprender: Precificação, prospecção via LinkedIn, gestão financeira.\nAção: Fazer 1 curso sobre precificação este mês.'},
+{id:'adkar_ab',label:'🏋️ ABILITY — Como praticar de fato?',type:'ta',min:30,ph:'Como praticar: 3 consultorias pro bono para ganhar confiança.\nAção: Identificar 3 pessoas da rede e oferecer sessão gratuita.'},
+{id:'adkar_r',label:'🔁 REINFORCEMENT — Como sustentar no longo prazo?',type:'ta',min:25,ph:'Sustentação: Revisão semanal dos OKRs, mentor mensal, comunidade.\nAção: Agendar revisão toda segunda-feira às 7h por 90 dias.'}
+]},
+{id:14,icon:'🎤',fw:'Pitch',phase:'Saída',pc:'#ef4444',
+title:'Pitch – 3 a 5 Minutos',
+sub:'Roteiro persuasivo — linguagem clara, tom confiante, frases curtas.',
+desc:`<strong>Objetivo:</strong> Roteiro de pitch de 3–5 minutos para quem decide (investidor, banca, chefe ou parceiro).<br><br><strong>6 blocos:</strong><ul><li>1. Abertura com gancho (30s)</li><li>2. Problema com dado (45s)</li><li>3. Solução simples (60s)</li><li>4. Valor concreto (45s)</li><li>5. Viabilidade (45s)</li><li>6. Chamada para ação (15s)</li></ul>`,
+fields:[
+{id:'pitch_hook',label:'🎯 1. GANCHO — Abertura impactante (30s)',type:'ta',min:30,ph:'"Toda semana, 3 PMEs brasileiras fecham por falta de gestão — não por falta de dinheiro, mas de acesso ao conhecimento certo na hora certa."'},
+{id:'pitch_prob',label:'❗ 2. PROBLEMA — Com um dado real (45s)',type:'ta',min:30,ph:'"Existem 6 milhões de PMEs no Brasil. 60% não têm acesso a gestão profissional. Consultoria tradicional custa de R$5k a R$20k/mês."'},
+{id:'pitch_sol',label:'✅ 3. SOLUÇÃO — Simples e direta (60s)',type:'ta',min:30,ph:'"Criei uma metodologia de consultoria para PMEs que entrega resultado em 90 dias por R$1.500/mês."'},
+{id:'pitch_val',label:'💎 4. VALOR CONCRETO — Resultados ou evidências (45s)',type:'ta',min:20,ph:'"Nos últimos 3 meses, ajudei 2 empresas a reduzir custos em 20% e aumentar faturamento em 35%. NPS: 9,2."'},
+{id:'pitch_via',label:'📊 5. VIABILIDADE — Por que você e por que agora (45s)',type:'ta',min:20,ph:'"10 anos em gestão. MBA. Rede de 500+ decisores. Mercado crescendo 15% ao ano. IA permite operar com custo 5x menor."'},
+{id:'pitch_cta',label:'📢 6. CHAMADA PARA AÇÃO (15s)',type:'ta',min:15,ph:'"Quero sua parceria como primeiro cliente piloto — 90 dias, resultado garantido ou devolvo. Topa?"'}
+]},
+{id:15,icon:'🔧',fw:'Bússola Tech',phase:'Saída',pc:'#ef4444',
+title:'Bússola Tech – Caminho para o Protótipo',
+sub:'Arquitetura e 10 passos para tirar a ideia do papel.',
+desc:`<strong>Objetivo:</strong> Definir o caminho tecnológico para o protótipo.<br><br><strong>Bússola Tech:</strong><ul><li>POC (no-code) · MVP (low-code) · Beta (high-code)</li><li>Ferramentas: ChatGPT, Gemini, Claude, Lovable, Bolt, v0, Replit</li><li>Arquitetura ponta a ponta</li><li>Dados e integrações necessários</li><li>10 passos para construir o protótipo</li><li>Prompt de saída para começar agora</li></ul>`,
+fields:[
+{id:'tech_level',label:'📡 Nível — POC, MVP ou Beta? Justifique',type:'tags',opts:['🟢 POC — no-code (validar ideia)','🟡 MVP — low-code (produto mínimo)','🔴 Beta — high-code (produto robusto)']},
+{id:'tech_tools',label:'🛠️ Ferramentas escolhidas e por quê',type:'ta',min:30,ph:'Ex: ChatGPT para rascunhos, Notion para gestão, Canva para materiais, Typeform para formulários, Calendly para agendamentos...'},
+{id:'tech_arch',label:'🏗️ Arquitetura ponta a ponta — como funciona o sistema?',type:'ta',min:50,ph:'1. Cliente preenche formulário (Typeform)\n2. IA analisa e gera diagnóstico (ChatGPT)\n3. Consultor revisa e personaliza (Notion)\n4. Entrega via videoconferência (Google Meet)\n5. Acompanhamento via WhatsApp + planilha compartilhada'},
+{id:'tech_data',label:'📦 Dados e integrações necessários',type:'ta',min:25,ph:'Ex: Base de leads no LinkedIn, CRM simples (HubSpot free), planilha de indicadores, contrato digital (DocuSign)...'},
+{id:'tech_steps',label:'🔟 10 passos para construir o protótipo esta semana',type:'ta',min:80,ph:'1. Criar conta nas ferramentas escolhidas\n2. Definir o fluxo do cliente\n3. Criar formulário de onboarding\n4. Criar template de diagnóstico com IA\n5. Criar página de oferta (1 página)\n6. Configur
+
